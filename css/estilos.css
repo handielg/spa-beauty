@@ -1,0 +1,199 @@
+/* ---------- Variables ---------- */
+:root {
+  --azul: #264065;
+  --azul-hover: #36588a;
+  --verde: #a9d6cb;
+  --crema: #faf8f5;
+  --gris: #909090;
+  --texto: #070d15;
+  --blanco: #ffffff;
+  --transicion: 0.25s ease;
+}
+
+/* ---------- Base ----------
+   El diseño mide 1920px de ancho. A ese ancho 1rem = 16px, y en
+   pantallas distintas todo crece o encoge en la misma proporción. */
+html { font-size: max(10px, calc(100vw / 120)); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--azul);
+  background: var(--blanco);
+}
+
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img, svg { display: block; }
+
+a:focus-visible, button:focus-visible {
+  outline: 0.1875rem solid var(--azul);
+  outline-offset: 0.25rem;
+}
+
+/* ---------- Fondo de la página ---------- */
+.pagina {
+  position: relative;
+  width: 120rem;
+  height: 67.5rem;
+  overflow: hidden;
+  background: linear-gradient(to right, var(--crema) 80.3125rem, var(--verde) 80.3125rem) no-repeat 0 0 / 100% 51.25rem;
+}
+
+/* Hoja decorativa */
+.pagina::before {
+  content: "";
+  position: absolute;
+  top: 3.0625rem;
+  left: 72.8125rem;
+  width: 35.4375rem;
+  height: 35.4375rem;
+  background: url("../img/hoja.svg") no-repeat center / contain;
+  opacity: 0.05;
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 7.5rem;
+  padding: 0 10rem;
+}
+
+.logo { font-size: 2.25rem; font-weight: 600; transition: opacity var(--transicion); }
+.logo span { color: var(--verde); }
+.logo:hover { opacity: 0.75; }
+
+.menu { position: absolute; left: 33.5rem; }
+.menu ul { display: flex; align-items: center; gap: 3.5rem; }
+.menu a { position: relative; white-space: nowrap; }
+
+/* Línea que crece al pasar el ratón */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.375rem;
+  width: 100%;
+  height: 0.125rem;
+  background: var(--azul);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transicion);
+}
+.menu a:hover::after { transform: scaleX(1); }
+
+.menu-mas { display: flex; align-items: center; gap: 0.5rem; font-family: "Nunito Sans", sans-serif; }
+.flecha { width: 1.5rem; height: 1.5rem; transition: transform var(--transicion); }
+.menu-mas:hover .flecha { transform: rotate(180deg); }
+
+.acciones { display: flex; align-items: center; margin-left: auto; }
+.icono { margin-right: 2rem; transition: transform var(--transicion); }
+.icono svg { width: 2rem; height: 2rem; }
+.icono:hover { transform: scale(1.15); }
+
+.entrar {
+  margin: 0 2.5rem 0 2.625rem;
+  font-family: "Nunito Sans", sans-serif;
+  text-decoration: underline;
+  transition: color var(--transicion);
+}
+.entrar:hover { color: var(--blanco); }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11.25rem;
+  height: 3.75rem;
+  border-radius: 2rem;
+  color: var(--blanco);
+  background: var(--azul);
+  transition: background var(--transicion), transform var(--transicion);
+}
+.boton:hover { background: var(--azul-hover); transform: translateY(-0.125rem); }
+.boton-registro { width: 9.3125rem; }
+
+/* ---------- Hero ---------- */
+.modelo {
+  position: absolute;
+  top: -3.6875rem;
+  left: 22.5625rem;
+  width: 102.4375rem;
+  height: 76.8125rem;
+  max-width: none;
+}
+
+.presentacion { position: absolute; top: 12.5rem; left: 10rem; width: 50.5625rem; }
+.presentacion h1 { font-size: 4rem; font-weight: 700; line-height: 5rem; }
+.presentacion p { width: 47.5rem; margin-top: 2rem; font-size: 1.5rem; line-height: 2.5rem; color: var(--gris); }
+
+.botones { display: flex; align-items: center; gap: 3rem; margin-top: 3.5rem; }
+.video { display: flex; align-items: center; gap: 1rem; transition: color var(--transicion); }
+.video-icono {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--blanco);
+  box-shadow: 0 1.5rem 3.125rem rgb(0 0 0 / 0.15);
+  transition: transform var(--transicion);
+}
+.video-icono svg { width: 1.5rem; height: 1.5rem; }
+.video:hover { color: var(--azul-hover); }
+.video:hover .video-icono { transform: scale(1.12); }
+
+/* ---------- Ventajas ---------- */
+.ventajas {
+  position: absolute;
+  top: 42.375rem;
+  left: 10rem;
+  width: 40.1875rem;
+  height: 17.75rem;
+  padding: 2rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.8);
+  backdrop-filter: blur(0.5rem);
+}
+.ventajas ul { display: flex; justify-content: space-between; }
+.ventajas li { width: 9.0625rem; text-align: center; }
+.ventaja-icono {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: var(--verde);
+  box-shadow: 0 1.5rem 3.125rem rgb(0 0 0 / 0.05);
+}
+.ventaja-icono img { width: 3.5rem; height: 3.5rem; }
+.ventaja-mortero img { transform: translateX(-0.125rem); }
+.ventajas strong { display: block; font-size: 2.25rem; font-weight: 500; }
+.ventajas p { margin-top: 1rem; color: var(--gris); white-space: nowrap; }
+.ventajas .destacado { font-weight: 500; }
+
+/* ---------- Opiniones ---------- */
+.opinion {
+  position: absolute;
+  width: 25.3125rem;
+  height: 15.4375rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.5);
+  backdrop-filter: blur(0.5rem);
+}
+.opinion:first-child { top: 27.1875rem; left: 90.5625rem; }
+.opinion:last-child { top: 46.6875rem; left: 81.8125rem; }
+.comillas { width: 2rem; height: 1.3125rem; }
+.opinion blockquote { margin-top: 0.5rem; color: var(--texto); }
+.opinion figcaption { margin-top: 0.5rem; font-weight: 700; }
